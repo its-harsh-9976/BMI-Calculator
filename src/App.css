@@ -1,38 +1,184 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
   min-height: 100vh;
+  background-color: #09090b;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(45, 212, 191, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(167, 139, 250, 0.18) 0%, transparent 45%);
+  background-size: 28px 28px, 100% 100%, 100% 100%;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.App {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  overflow: hidden;
 }
 
-.App-link {
-  color: #61dafb;
+/* Background Floating Glowing Orbs */
+.App::before,
+.App::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatOrb 8s ease-in-out infinite alternate;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.App::before {
+  width: 320px;
+  height: 320px;
+  background: rgba(45, 212, 191, 0.45);
+  top: 10%;
+  left: 12%;
+}
+
+.App::after {
+  width: 360px;
+  height: 360px;
+  background: rgba(139, 92, 246, 0.4);
+  bottom: 8%;
+  right: 10%;
+  animation-delay: -4s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0px, 0px) scale(1);
   }
-  to {
-    transform: rotate(360deg);
+  100% {
+    transform: translate(35px, -30px) scale(1.12);
   }
+}
+
+/* Frosted Glass Card */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 410px;
+  padding: 34px 28px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(45, 212, 191, 0.12);
+}
+
+.container h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 26px;
+  background: linear-gradient(90deg, #2dd4bf, #a78bfa, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.8px;
+}
+
+form > div {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #cbd5e1;
+  margin-bottom: 7px;
+}
+
+input {
+  width: 100%;
+  font-size: 16px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(9, 9, 11, 0.65);
+  color: #f8fafc;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+input:focus {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25), 0 0 15px rgba(45, 212, 191, 0.35);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: #09090b;
+  background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+  box-shadow: 0 8px 20px rgba(45, 212, 191, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.5);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.center {
+  text-align: center;
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+}
+
+.center h3 {
+  font-size: 21px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.center p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2dd4bf;
 }
